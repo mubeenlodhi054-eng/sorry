@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Special Person ❤️</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; background: #ffebee;
+            font-family: 'Arial', sans-serif; overflow: hidden; text-align: center;
+        }
+        .container {
+            background: white; padding: 30px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 90%; max-width: 400px;
+        }
+        h1 { color: #d32f2f; font-size: 22px; min-height: 60px; }
+        .gif-box img { width: 150px; margin-bottom: 10px; }
+        .buttons {
+            display: flex; justify-content: center; gap: 15px;
+            margin-top: 20px; position: relative; height: 50px;
+        }
+        button {
+            padding: 10px 20px; font-size: 16px; border: none;
+            border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+        #yesBtn { background-color: #4caf50; color: white; }
+        #noBtn { background-color: #f44336; color: white; position: absolute; }
+        #success-msg { display: none; }
+        .heart {
+            position: absolute; color: #ff4d6d; font-size: 20px;
+            animation: float 4s linear infinite; opacity: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-box">
+        <div class="gif-box">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycXNqamR3eXp6Znd4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJLufpNUMo/giphy.gif">
+        </div>
+        
+        <h1 id="questionText">Plej meri man jao nah 🥺❤️</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="showSuccess()">Yes! 😍</button>
+            <button id="noBtn" onmouseover="moveAndChange()">No 😢</button>
+        </div>
+    </div>
+
+    <div class="container" id="success-msg">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycXNqamR3eXp6Znd4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/K7I5p_tO4QW/giphy.gif" width="150">
+        <h1>I knew it! Love you! ❤️✨</h1>
+        <p>Tayyar raho, sab kuch milne wala hai! 😉</p>
+    </div>
+
+    <script>
+        const messages = [
+            "Are you sure? 🥺",
+            "Maan jao nah plz...",
+            "Main chocolate ly k doon ga 🍫",
+            "Tumhara bohat khiyal rakhoon ga...",
+            "Tumhy palkoo my bitha k rakhoon ga ✨",
+            "Noodles bhi ly k doon ga 🍜",
+            "Churan bhi ly k doon ga! 😋",
+            "Kinderjoy bhi pakka! 🎁",
+            "Ab to maan jao nah!!! ❤️"
+        ];
+
+        let msgIndex = 0;
+        const noBtn = document.getElementById('noBtn');
+        const questionText = document.getElementById('questionText');
+
+        function moveAndChange() {
+            // Button Move Logic
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Text Change Logic
+            if (msgIndex < messages.length) {
+                questionText.innerHTML = messages[msgIndex];
+                msgIndex++;
+            } else {
+                noBtn.style.display = 'none'; // Buttons khatam, ab sirf YES bacha
+                questionText.innerHTML = "Ab to 'No' ka option hi nahi bacha! Maan jao! 😂❤️";
+            }
+        }
+
+        function showSuccess() {
+            document.getElementById('main-box').style.display = 'none';
+            document.getElementById('success-msg').style.display = 'block';
+            createHearts();
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>
